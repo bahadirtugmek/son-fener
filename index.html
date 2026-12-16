@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Son Fener · Şile'de bir fırtına gecesi</title>
+  <meta name="description" content="Fırtınalı bir gecede Şile Feneri'nin bekçisisin. Dişli kırık: ışığı elle çevir, gazı, merceği ve sis düdüğünü idare et, sisteki gemileri limana getir.">
+  <meta name="theme-color" content="#070f1f">
+  <link rel="icon" href="resimler/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+  <!-- Canlı harita: p5.js buraya bir <canvas> ekler. Sitede arka planda döner, oyunda oyun alanıdır. -->
+  <main id="sahne" aria-label="Fener ve deniz"></main>
+
+  <!-- =========================================================
+       SİTE (giriş sayfası)
+       ========================================================= -->
+  <div id="site" class="site">
+
+    <header class="ust-menu" id="ustMenu">
+      <a class="logo" href="#ust">
+        <img src="resimler/favicon.svg" alt="" width="22" height="22">
+        <span>Son Fener</span>
+      </a>
+      <nav class="menu" aria-label="Bölümler">
+        <a href="#hikaye">Hikâye</a>
+        <a href="#donanim">Fener</a>
+        <a href="#gemiler">Gemiler</a>
+        <a href="#gece">Gece</a>
+        <a href="#nobet">Nöbet</a>
+      </nav>
+      <a class="kucuk-dugme vurgu" href="#nobet">Nöbete hazırlan</a>
+    </header>
+
+    <!-- Açılış -->
+    <section id="ust" class="kahraman" aria-labelledby="anaBaslik">
+      <div class="kahraman-ic">
+        <p class="ust-yazi ortaya-ilk">Şile · Karadeniz · bir aralık gecesi</p>
+        <h1 id="anaBaslik" class="ortaya-ilk">Son Fener</h1>
+        <p class="kahraman-metin ortaya-ilk">
+          Poyraz dokuz bofor, sis kıyıya çöktü ve fenerin ışığını döndüren dişli kırıldı.
+          Sabaha kadar ışığı sen çevireceksin. Gaz azalıyor, mercek tuz tutuyor, kolların yoruluyor;
+          sisin içinde bir yerlerde insanlar ışığını bekliyor.
+        </p>
+        <div class="dugmeler ortaya-ilk">
+          <a class="dugme" href="#nobet">Nöbete hazırlan</a>
+          <a class="dugme ikincil" href="#hikaye">Hikâyeyi oku</a>
+        </div>
+        <dl class="kahraman-bilgi ortaya-ilk">
+          <div><dt>Nöbet</dt><dd>21:00 – 05:00</dd></div>
+          <div><dt>Gemi türü</dt><dd>5</dd></div>
+          <div><dt>Gece olayı</dt><dd>8</dd></div>
+          <div><dt>Fener sistemi</dt><dd>4</dd></div>
+        </dl>
+      </div>
+      <a class="asagi" href="#hikaye">Aşağı kaydır</a>
+    </section>
+
+    <!-- 01 · Hikâye -->
+    <section id="hikaye" class="bolum" aria-labelledby="hikayeBaslik">
+      <div class="bolum-ic iki-sutun">
+        <div class="bolum-bas ortaya">
+          <p class="bolum-no">01 · Hikâye</p>
+          <h2 id="hikayeBaslik">Bekçinin defterinden</h2>
+          <p class="bolum-metin">
+            Şile Feneri kayalık bir burnun ucunda durur; ışığı Karadeniz'den gelen gemilere limanın
+            yerini gösterir. Bu gece fener kendi kendine dönmüyor.
+          </p>
+          <img class="hikaye-fener" src="resimler/fener.svg" alt="Kayalıkların üstünde, ışığı yanan beyaz bir deniz feneri çizimi" width="240" height="360">
+        </div>
+        <div class="defter-sayfa ortaya" role="list">
+          <article class="kayit" role="listitem">
+            <time>20:15</time>
+            <p>Barometre bir saattir düşüyor. Akşamdan beri poyraz sertleşti; deniz bembeyaz köpük.</p>
+          </article>
+          <article class="kayit" role="listitem">
+            <time>20:40</time>
+            <p>Işığı döndüren saat makinesinin dişlisi kırıldı. Ayna duruyor. Yedek parça ancak sabah gelir.</p>
+          </article>
+          <article class="kayit" role="listitem">
+            <time>20:50</time>
+            <p>Kolu taktım. Işığı sabaha kadar elle çevireceğim. Depoda üç teneke gaz var; merceği tuz tutuyor, bezi yanıma aldım.</p>
+          </article>
+          <article class="kayit" role="listitem">
+            <time>20:55</time>
+            <p>Liman telsizi: köyün elektriği gidip geliyor. Kerpe'den yolcu motoru yola çıkacakmış. Deli işi.</p>
+          </article>
+          <article class="kayit kayit-son" role="listitem">
+            <time>21:00</time>
+            <p>Açıkta en az on gemi var ve hiçbiri kıyıyı göremiyor. Nöbet başladı.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Fener -->
+    <section id="donanim" class="bolum" aria-labelledby="donanimBaslik">
+      <div class="bolum-ic">
+        <div class="bolum-bas ortaya">
+          <p class="bolum-no">02 · Fener</p>
+          <h2 id="donanimBaslik">Işığı ayakta tutan şeyler</h2>
+          <p class="bolum-metin">
+            Bekçinin elinde dört sistem ve iki yardımcı var. Hepsi birbirine bağlı:
+            güçlü ışık gazı yer, fırtına merceği tuzlar, hızlı dönmek kolları yorar.
+          </p>
+        </div>
+        <div class="kartlar">
+          <article class="kart ortaya-kart">
+            <svg class="ikon" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="14" stroke-dasharray="3 4"/>
+              <path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/>
+            </svg>
+            <h3>Işık ve mercek</h3>
+            <p>Huzme, sisi delen tek şey. Basılı tutunca ışık daralır ve uzar ama dört kat gaz yakar. Fırtınanın serpintisi merceği tuzlar; tuzlu mercek ışığı yarıya indirir.</p>
+            <p class="tus"><kbd>T</kbd> merceği sil · ışık iki saniye söner</p>
+          </article>
+          <article class="kart ortaya-kart">
+            <svg class="ikon" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M14 16h20v26H14z"/><path d="M18 16v-5h12v5M30 11l6-4"/><path d="M14 26h20"/><path d="M24 31c-2 3-2 5 0 6 2-1 2-3 0-6z"/>
+            </svg>
+            <h3>Kandil ve gaz</h3>
+            <p>Kandil sabaha kadar yetmez. Depodan bir teneke boşaltmak üç saniye sürer, bu sırada ışık kısılır. Büyük gemiler limana girince fenere teneke bırakır.</p>
+            <p class="tus"><kbd>R</kbd> kandili doldur</p>
+          </article>
+          <article class="kart ortaya-kart">
+            <svg class="ikon" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4"/>
+              <path d="M24 8v12M24 28v12M8 24h12M28 24h12"/><path d="M40 24h4v6"/>
+            </svg>
+            <h3>El çarkı</h3>
+            <p>Dişli kırık; ışığı kol çevirir. Hızlı döndürdükçe kolların yorulur ve fener ağırlaşır. Işığı bir an sabit tutarsan dinlenirsin.</p>
+            <p class="tus"><kbd>Fare</kbd> ya da <kbd>←</kbd><kbd>→</kbd> çevir</p>
+          </article>
+          <article class="kart ortaya-kart">
+            <svg class="ikon" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M6 20h8l12-8v24l-12-8H6z"/><path d="M32 18c3 3 3 9 0 12M37 13c6 6 6 16 0 22M42 9c8 8 8 22 0 30"/>
+            </svg>
+            <h3>Sis düdüğü</h3>
+            <p>Hava basıncı dolunca çal. Sesi duyan gemiler fenerini yakar ve makinelerini yavaşlatır; sisin içinde yerlerini görürsün. Uzaktaki gemi daha geç cevap verir.</p>
+            <p class="tus"><kbd>F</kbd> düdüğü çal</p>
+          </article>
+          <article class="kart ortaya-kart">
+            <svg class="ikon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="8" y="18" width="32" height="22" rx="2"/><path d="M14 18l20-12"/><circle cx="18" cy="29" r="5"/><path d="M28 25h8M28 29h8M28 33h8"/>
+            </svg>
+            <h3>Telsiz ve pusula</h3>
+            <p>Gemiler yerlerini kerterizle bildirir: “fenerin kuzeydoğusundayız”. Fenerin çevresindeki pusula halkası telsizdeki yönü birkaç saniye işaretler.</p>
+            <p class="tus">K 000° · D 090° · B 270°</p>
+          </article>
+          <article class="kart ortaya-kart">
+            <svg class="ikon" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8"/>
+              <path d="M24 8v8M24 32v8M8 24h8M32 24h8"/>
+            </svg>
+            <h3>Can salı ve kurtarma botu</h3>
+            <p>Kayaya vuran geminin ekibi sala biner. Sala ışık tutarsan liman kurtarma botunu gönderir. Sal soğuk suda bir dakika bile dayanmaz; kayaya sürüklenirse parçalanır.</p>
+            <p class="tus">Sala ışık tut · bot gelir</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Gemiler -->
+    <section id="gemiler" class="bolum" aria-labelledby="gemilerBaslik">
+      <div class="bolum-ic">
+        <div class="bolum-bas ortaya">
+          <p class="bolum-no">03 · Gemiler</p>
+          <h2 id="gemilerBaslik">Sisin içindekiler</h2>
+          <p class="bolum-metin">
+            Her gemi ışığa farklı tepki verir. Küçük tekne ışığı hemen görür; tanker ışığı görse bile
+            ağır dümeniyle kayalardan dönemeyebilir. Çizimler aynı ölçekte.
+          </p>
+        </div>
+        <div class="gemi-katalog" id="gemiKatalog"></div>
+      </div>
+    </section>
+
+    <!-- 04 · Gece -->
+    <section id="gece" class="bolum" aria-labelledby="geceBaslik">
+      <div class="bolum-ic">
+        <div class="bolum-bas ortaya">
+          <p class="bolum-no">04 · Gece</p>
+          <h2 id="geceBaslik">Sekiz saat, sekiz olay</h2>
+          <p class="bolum-metin">
+            Fırtına gece yarısından sonra sertleşir, 03:00 civarında en kötü hâlini alır, sabaha doğru diner.
+            Oyunda bir saat otuz saniye sürer; bütün nöbet dört dakika.
+          </p>
+        </div>
+        <figure class="grafik ortaya">
+          <svg id="geceGrafik" viewBox="0 0 800 240" role="img" aria-labelledby="grafikAciklama"></svg>
+          <figcaption id="grafikAciklama">
+            <span class="anahtar anahtar-firtina"></span>Fırtına gücü
+            <span class="anahtar anahtar-sis"></span>Sis
+            <span class="anahtar anahtar-olay"></span>Gece olayları
+          </figcaption>
+        </figure>
+        <ol class="olay-listesi" id="olayListe"></ol>
+      </div>
+    </section>
+
+    <!-- 05 · Nöbet -->
+    <section id="nobet" class="bolum" aria-labelledby="nobetBaslik">
+      <div class="bolum-ic">
+        <div class="bolum-bas ortaya">
+          <p class="bolum-no">05 · Nöbet</p>
+          <h2 id="nobetBaslik">Nöbete hazırlan</h2>
+          <p class="bolum-metin">
+            Sabah 05:00'e kadar dayan. Puanın kurtardığın insan sayısı; kayalara vuran gemi sınırına
+            ulaşırsan nöbet biter.
+          </p>
+        </div>
+        <form id="nobetForm" class="nobet-form">
+          <fieldset class="zorluklar ortaya">
+            <legend>Hangi gece?</legend>
+            <div id="zorlukListe" class="zorluk-liste"></div>
+          </fieldset>
+          <div class="kontrol-tablosu ortaya">
+            <div class="kontrol-grup kontrol-masaustu">
+              <h3>Bilgisayarda</h3>
+              <ul>
+                <li><span class="tuslar"><kbd>Fare</kbd></span><span>ışığı çevir</span></li>
+                <li><span class="tuslar"><kbd>Basılı tut</kbd></span><span>güçlü ışık (ya da <kbd>Boşluk</kbd>)</span></li>
+                <li><span class="tuslar"><kbd>←</kbd><kbd>→</kbd></span><span>elle çevir (<kbd>A</kbd> <kbd>D</kbd>)</span></li>
+                <li><span class="tuslar"><kbd>R</kbd></span><span>kandili doldur</span></li>
+                <li><span class="tuslar"><kbd>T</kbd></span><span>merceği sil</span></li>
+                <li><span class="tuslar"><kbd>F</kbd></span><span>sis düdüğü</span></li>
+                <li><span class="tuslar"><kbd>P</kbd></span><span>duraklat · <kbd>M</kbd> ses</span></li>
+              </ul>
+            </div>
+            <div class="kontrol-grup kontrol-telefon">
+              <h3>Telefonda</h3>
+              <ul>
+                <li><span class="tuslar"><kbd>Sürükle</kbd></span><span>ışığı parmağına çevir</span></li>
+                <li><span class="tuslar"><kbd>Güçlü ışık</kbd></span><span>sağ alttaki düğmeye basılı tut</span></li>
+                <li><span class="tuslar"><kbd>Panel</kbd></span><span>doldur, sil ve düdük düğmeleri</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="baslat-satir ortaya">
+            <button id="baslaDugme" class="dugme buyuk" type="submit">Nöbete başla</button>
+            <p class="ses-notu">Sesler tarayıcıda kodla üretilir; düğmeye basınca başlar.</p>
+          </div>
+          <div class="en-iyi ortaya" id="enIyiListe" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-alt">
+      <p>Son Fener · web dersi, 12. hafta lab projesi.</p>
+      <p>Hikâye kurgudur; Şile Feneri gerçektir. Bütün çizimler ve sesler kodla üretildi.</p>
+      <p>Kullanılanlar: p5.js, GSAP, Fraunces ve IBM Plex Mono yazı tipleri.</p>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       OYUN ARAYÜZÜ
+       ========================================================= -->
+  <header id="hud" class="hud" hidden>
+    <!-- Saat ve gecenin çizelgesi: dolan çubuk geceyi, numaralı noktalar olayları gösterir -->
+    <div class="hud-kutu hud-saat">
+      <div class="hud-satir">
+        <span class="etiket">Saat</span>
+        <strong id="saat">21:00</strong>
+        <span class="hud-alt" id="safakYazi">şafağa 8 sa</span>
+      </div>
+      <div class="cizelge" id="cizelge" aria-hidden="true">
+        <div class="cizelge-dolum" id="cizelgeDolum"></div>
+      </div>
+    </div>
+    <div class="hud-kutu hud-kurtarilan">
+      <span class="etiket">Kurtarılan</span>
+      <strong><span id="kurtarilan">0</span> <small>kişi</small></strong>
+      <span class="hud-alt" id="kurtarilanGemi">0 gemi limanda</span>
+    </div>
+    <!-- Batan gemi: her yuva bir hata hakkı -->
+    <div class="hud-kutu" id="batanKutu">
+      <span class="etiket">Batan gemi</span>
+      <div class="yuvalar" id="yuvalar" role="img" aria-label="Batan gemi sayısı"></div>
+      <span class="hud-alt" id="batan">0 / 4</span>
+    </div>
+    <div class="hud-kutu hud-ruzgar">
+      <span class="etiket">Rüzgâr</span>
+      <div class="ruzgar">
+        <svg class="ruzgar-gulu" viewBox="-12 -12 24 24" aria-hidden="true">
+          <circle r="11"/>
+          <path class="kuzey" d="M0 -11v3"/>
+          <g id="ruzgarOk"><path d="M-7 0h12M1 -4l4 4-4 4"/></g>
+        </svg>
+        <strong id="ruzgarYazi">Poyraz</strong>
+      </div>
+      <div class="bofor" id="bofor" aria-hidden="true"></div>
+      <span class="hud-alt" id="boforYazi">2 bofor</span>
+    </div>
+    <div class="hud-kutu hud-gorus">
+      <span class="etiket">Görüş</span>
+      <strong id="gorus">3,0 mil</strong>
+      <span class="hud-alt" id="sisYazi">hafif sis</span>
+    </div>
+    <div class="hud-dugmeler">
+      <button id="sesDugme" class="kucuk-dugme" type="button" aria-pressed="true">Ses açık</button>
+      <button id="duraklatDugme" class="kucuk-dugme" type="button">Duraklat</button>
+    </div>
+  </header>
+
+  <!-- Gecenin olayları ve ipuçları için üstte beliren bant -->
+  <div id="bant" class="bant" role="status" aria-live="polite">
+    <strong id="bantBaslik"></strong>
+    <span id="bantMetin"></span>
+  </div>
+
+  <!-- Fener konsolu: pusula, ışığın durumu ve dört sistemin ibreli göstergeleri.
+       Kadranların SVG'si arayuz.js içinde kadranKur() ile üretilir. -->
+  <section id="panel" class="konsol" aria-label="Fener konsolu" hidden>
+    <div class="konsol-ust">
+      <svg id="pusulaKadran" class="pusula-kadran" viewBox="-50 -50 100 100" aria-hidden="true">
+        <circle class="pk-zemin" r="47"/>
+        <g id="pkCizgiler"></g>
+        <g id="pkKerteriz"></g>
+        <g id="pkHuzme"><path id="pkKama" class="pk-kama" d="M0 0L-9 -40A41 41 0 0 1 9 -40Z"/></g>
+        <circle class="pk-merkez" r="3.5"/>
+      </svg>
+      <div class="konsol-bilgi">
+        <span class="etiket">Fener · Şile</span>
+        <strong id="yonYazi">000° K</strong>
+        <span class="isik-durum" id="isikDurum"><i></i><b id="isikDurumYazi">Normal ışık</b></span>
+        <span class="hud-alt">Menzil <b id="menzilYazi">2,4 mil</b></span>
+      </div>
+      <div class="islem" id="islem" hidden>
+        <span id="islemYazi">Kandil dolduruluyor</span>
+        <div class="islem-cubuk"><div id="islemDolum"></div></div>
+      </div>
+    </div>
+    <div class="kadranlar">
+      <div class="olcer" id="gazOlcer" role="meter" aria-label="Kandildeki gaz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+        <div class="kadran-kutu" data-kadran="gaz" data-kirmizi="20"></div>
+        <div class="olcer-ad"><span class="etiket">Gaz</span><span class="olcer-deger" id="gazDeger">100</span></div>
+        <div class="olcer-not tenekeler" id="tenekeler" title="Depodaki teneke"></div>
+        <button id="doldurDugme" class="panel-dugme" type="button">Doldur <kbd>R</kbd></button>
+      </div>
+      <div class="olcer" id="mercekOlcer" role="meter" aria-label="Merceğin temizliği" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+        <div class="kadran-kutu" data-kadran="mercek" data-kirmizi="45"></div>
+        <div class="olcer-ad"><span class="etiket">Mercek</span><span class="olcer-deger" id="mercekDeger">100</span></div>
+        <div class="olcer-not" id="mercekDurum">temiz</div>
+        <button id="silDugme" class="panel-dugme" type="button">Sil <kbd>T</kbd></button>
+      </div>
+      <div class="olcer" id="kolOlcer" role="meter" aria-label="Kol gücü" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+        <div class="kadran-kutu" data-kadran="kol" data-kirmizi="25"></div>
+        <div class="olcer-ad"><span class="etiket">Kol</span><span class="olcer-deger" id="kolDeger">100</span></div>
+        <div class="olcer-not" id="kolDurum">dinç</div>
+        <span class="panel-bilgi">sabit tut, dinlen</span>
+      </div>
+      <div class="olcer" id="dudukOlcer" role="meter" aria-label="Sis düdüğünün basıncı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+        <div class="kadran-kutu" data-kadran="duduk" data-kirmizi="0"></div>
+        <div class="olcer-ad"><span class="etiket">Düdük</span><span class="olcer-deger" id="dudukDeger">100</span></div>
+        <div class="olcer-not" id="dudukDurum">hazır</div>
+        <button id="dudukDugme" class="panel-dugme" type="button">Çal <kbd>F</kbd></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sağ sütun: telsiz ve seyir panosu -->
+  <aside id="sagSutun" class="sag-sutun" hidden>
+    <section id="telsizKaydi" class="telsiz-kaydi" aria-label="Telsiz kaydı">
+      <div class="telsiz-bas">
+        <span class="led" id="telsizLed"></span>
+        <span class="etiket">Telsiz · kanal 16</span>
+        <span class="frekans">156,800 MHz</span>
+      </div>
+      <ol id="telsizListe" aria-live="polite"></ol>
+    </section>
+    <section id="pano" class="pano" aria-label="Seyir panosu: denizdeki bilinen gemiler">
+      <div class="pano-bas">
+        <span class="etiket">Seyir panosu</span>
+        <span class="hud-alt" id="panoSayi">denizde bilinen gemi yok</span>
+      </div>
+      <ol id="panoListe"></ol>
+    </section>
+  </aside>
+
+  <!-- Dokunmatik ekranlarda güçlü ışık düğmesi -->
+  <button id="gucluDugme" class="guclu-dugme" type="button" hidden>Güçlü<br>ışık</button>
+
+  <!-- Duraklatma -->
+  <section id="duraklat" class="perde" aria-labelledby="duraklatBaslik" hidden>
+    <div class="perde-kart dar">
+      <p class="ust-yazi">Nöbet duraklatıldı</p>
+      <h2 id="duraklatBaslik">Fırtına seni bekliyor.</h2>
+      <div class="dugmeler orta">
+        <button id="devamDugme" class="dugme" type="button">Devam et</button>
+        <button id="duraklatSiteDugme" class="dugme ikincil" type="button">Siteye dön</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gece bitince: sonuç, istatistik ve fener defteri -->
+  <section id="son" class="perde" aria-labelledby="sonBaslik" hidden>
+    <div class="perde-kart son-kart">
+      <p class="ust-yazi" id="sonUst">05:00 · Şafak söktü</p>
+      <h2 id="sonBaslik">Sabah oldu.</h2>
+      <p class="rutbe"><span class="etiket">Unvan</span> <strong id="sonRutbe"></strong></p>
+      <p class="rutbe-metin" id="sonRutbeMetin"></p>
+      <p class="son-ozet" id="sonOzet"></p>
+      <dl class="istatistik" id="sonIstatistik"></dl>
+      <div class="defter">
+        <h3>Fener defteri</h3>
+        <ol id="defterListe"></ol>
+      </div>
+      <div class="dugmeler">
+        <button id="tekrarDugme" class="dugme" type="button">Yeniden nöbet tut</button>
+        <button id="siteyeDonDugme" class="dugme ikincil" type="button">Siteye dön</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kütüphaneler: p5.js (çizim ve oyun döngüsü), GSAP + ScrollTrigger (sitedeki kaydırma animasyonları) -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <!-- Kendi dosyalarımız (sıra önemli: önce veriler, sonra onları kullananlar) -->
+  <script src="js/ses.js"></script>
+  <script src="js/ayarlar.js"></script>
+  <script src="js/yardimci.js"></script>
+  <script src="js/dunya.js"></script>
+  <script src="js/gece.js"></script>
+  <script src="js/fener.js"></script>
+  <script src="js/gemiler.js"></script>
+  <script src="js/cizim.js"></script>
+  <script src="js/arayuz.js"></script>
+  <script src="js/giris.js"></script>
+  <script src="js/oyun.js"></script>
+</body>
+</html>
