@@ -424,6 +424,19 @@ kbd {
 .zorluk:has(input:checked)::after { border-color: var(--fener); background: radial-gradient(var(--fener) 0 4px, transparent 5px); }
 .zorluk:has(input:focus-visible) { outline: 2px solid var(--kopuk); outline-offset: 3px; }
 .zorluk strong { font: 600 22px/1.1 var(--baslik); color: #fff7e6; padding-right: 26px; }
+/* modun katı: ×0,75 · ×1 · ×2 (zor pas kırmızısıyla) */
+.zorluk-kat {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 7px;
+  font: 600 12px/1 var(--mono);
+  vertical-align: 3px;
+  color: var(--fener);
+  border: 1px solid rgba(255, 211, 122, 0.45);
+  border-radius: 2px;
+}
+.zorluk-kat.zor { color: var(--pas); border-color: rgba(224, 96, 58, 0.65); }
+.zorluk-gece { margin-top: -4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sis); }
 .zorluk-metin { font-size: 13px; line-height: 1.6; color: rgba(232, 238, 242, 0.8); }
 .zorluk-sayi { font-size: 11px; color: var(--fener); }
 
@@ -486,6 +499,20 @@ kbd {
 .hud-saat strong { font: 600 24px/1 var(--baslik); color: var(--fener); }
 .hud-alt { font-size: 10px; color: var(--sis); white-space: nowrap; }
 .hud-kutu.tehlike .hud-alt { color: var(--pas); }
+/* üst şeritte oyun modu */
+.mod-rozet {
+  margin-left: auto;
+  padding: 2px 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--fener);
+  border: 1px solid rgba(255, 211, 122, 0.4);
+  border-radius: 2px;
+}
+.mod-rozet.zor { color: var(--pas); border-color: rgba(224, 96, 58, 0.6); }
 .hud-dugmeler { margin-left: auto; display: flex; gap: 6px; align-items: flex-start; pointer-events: auto; }
 
 /* gecenin çizelgesi: 21:00 → 05:00, olaylar küçük baklava */
@@ -914,6 +941,8 @@ kbd {
   .hud-ruzgar > .etiket { display: none; }
   .hud-dugmeler { grid-area: dugme; margin-left: 0; align-items: stretch; }
   .hud-gorus, .bofor, #kurtarilanGemi, #safakYazi, #batan { display: none; }
+  .hud-saat .hud-satir { align-items: center; gap: 6px; }
+  .mod-rozet { margin-left: 0; padding: 1px 4px; font-size: 8.5px; letter-spacing: 0.04em; }
   .yuvalar i { width: 13px; height: 7px; }
   .kucuk-dugme { padding: 7px 9px; font-size: 10px; }
   .bant { top: 104px; padding: 10px 14px; }

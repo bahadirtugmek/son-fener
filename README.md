@@ -19,14 +19,14 @@ Nasıl çalışıyor: Ekranın üstünde yarı saydam bir "karanlık" katmanı v
 - **Can salı ve kurtarma botu:** Batan geminin hayatta kalanları sala biner; sala ışık tutulursa limandan bot çıkar.
 - **Telsiz ve pusula:** Gemiler yerini kerterizle bildirir, fenerin pusula halkasında o yön işaretlenir.
 - **Sekiz gece olayı:** yolcu motoru Kerpe, köyde elektrik kesintisi (mendirek lambaları söner), sis bankası (içini yalnızca güçlü ışık deler), rüzgârın poyrazdan karayele dönmesi, makinesi arızalı tanker ve fırtınanın dinmesi.
-- **Üç zorluk** (Sakin gece, Fırtına gecesi, Kör sis), **puan** kurtarılan insan sayısı, sonunda unvan ve fener defteri.
+- **Üç oyun modu:** Kolay (sakin gece, ×0,75), Orta (fırtına gecesi, ×1) ve Zor (kör sis, ×2). Zorda gemilerin gelme sıklığı, merceğin tuzlanması ve kandilin gaz tüketimi ortanın iki katı. **Puan** kurtarılan insan sayısı; sonunda unvan ve fener defteri.
 - **Fener konsolu (oyun arayüzü):**
   - Üst şerit: saat, gecenin olaylarını önceden gösteren çizelge, batan gemi yuvaları (her biri bir hata hakkı), rüzgâr gülü ve bofor ölçeği, görüş ve sis durumu.
   - Sol alttaki konsol: huzmenin yönünü ve telsiz kerterizlerini gösteren küçük bir pusula, ışığın durumu ve menzili, gaz, mercek, kol ve düdük için dört ibreli kadran, depodaki teneke bidonları.
   - Sağda telsiz ve seyir panosu: denizde bilinen gemiler ne yapıyor, kaç kişiler, fenere göre hangi yönde.
   - Haritada yolu bulan gemilerin yanında küçük bir künye ve limana giden kesik çizgi; ışıktaki salın yanında kaç kişi taşıdığı ve kaç saniye dayanacağı.
   - Kadranlar ve pusula SVG olarak `js/arayuz.js` içinde kodla üretiliyor.
-- Bütün sayılar `js/ayarlar.js` dosyasında; dengeyi oradan değiştirebilirim. Dengeyi, geceyi hızlandırılmış oynayan bir test botuyla ölçtüm. Fırtına gecesinde gaza ve merceğe hiç bakmayan bot üç gecenin ikisinde sabahı göremedi; güçlü ışığı hiç kullanmayan bot her gece 1–3 gemi kaybetti; bütün sistemleri kullanan bot gemi kaybetmedi. (Bot sisin içindeki gemilerin yerini biliyor; insan oyuncu bilmediği için oyun ondan daha zor.)
+- Bütün sayılar `js/ayarlar.js` dosyasında; dengeyi oradan değiştirebilirim. Dengeyi, geceyi hızlandırılmış oynayan bir test botuyla ölçtüm. Fırtına gecesinde gaza ve merceğe hiç bakmayan bot üç gecenin ikisinde sabahı göremedi; güçlü ışığı hiç kullanmayan bot her gece 1–3 gemi kaybetti; bütün sistemleri kullanan bot gemi kaybetmedi. Zor modda (her şey iki kat) aynı bot dört gecenin ikisinde sabahı gördü; üç hata hakkıyla neredeyse hiç göremediği için zorda da dört hata hakkı bıraktım. (Bot sisin içindeki gemilerin yerini biliyor; insan oyuncu bilmediği için oyun ondan daha zor.)
 
 ## Görsel dil
 - **Tarz:** Kuşbakışı, düz renkli, sade bir gece haritası. Karanlık esas; ışık yalnızca fenerden, pencerelerden ve gemilerin fenerlerinden geliyor. Giriş sitesinde aynı harita arkada canlı olarak dönüyor; sayfa aşağı kaydıkça fırtına sertleşiyor. Neden bu tarz: [BURAYI SİZ YAZIN]
