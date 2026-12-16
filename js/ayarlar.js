@@ -38,21 +38,25 @@ const AYAR = {
   botHiz: 3.6,             // kurtarma botunun hızı (u / sn)
 };
 
+// Oyun modları: kolay, orta, zor.
+// kat: gemilerin gelme sıklığı, merceğin tuzlanması ve kandilin gaz tüketimi bu sayıyla
+// çarpılır. Orta asıl gecedir (×1); zor bunların hepsinin iki katı (×2).
+// Anahtarlar (sakin, firtina, kor) tarayıcıda saklanan en iyi skorlar bozulmasın diye aynı kaldı.
 const ZORLUK = {
   sakin: {
-    ad: 'Sakin gece',
-    aciklama: 'İlk nöbetin için. Sis hafif, mercek az tuz tutar, depoda dört teneke var.',
-    maxKayip: 6, gemi: 0.8, sis: 0.8, tuz: 0.6, teneke: 4,
+    ad: 'Kolay', gece: 'Sakin gece',
+    aciklama: 'İlk nöbetin için. Gemiler seyrek gelir, sis hafif, kandil az yakar. Altı hata hakkın var.',
+    kat: 0.75, maxKayip: 6, sis: 0.8, teneke: 4,
   },
   firtina: {
-    ad: 'Fırtına gecesi',
+    ad: 'Orta', gece: 'Fırtına gecesi',
     aciklama: 'Asıl gece. Poyraz dokuz bofora çıkar, dört gemi kaybı nöbeti bitirir.',
-    maxKayip: 4, gemi: 1, sis: 1, tuz: 1, teneke: 3,
+    kat: 1, maxKayip: 4, sis: 1, teneke: 3,
   },
   kor: {
-    ad: 'Kör sis',
-    aciklama: 'Ustalar için. Sis kalın, gemiler sık, mercek çabuk tuzlanır. Üç hata hakkın var.',
-    maxKayip: 3, gemi: 1.25, sis: 1.15, tuz: 1.3, teneke: 2,
+    ad: 'Zor', gece: 'Kör sis',
+    aciklama: 'Ortanın iki katı: gemiler iki kat sık gelir, mercek iki kat hızlı tuzlanır, kandil iki kat gaz yakar. Sis de daha kalın.',
+    kat: 2, maxKayip: 4, sis: 1.15, teneke: 3,
   },
 };
 

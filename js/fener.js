@@ -52,11 +52,11 @@ function fenerGuncelle(dt) {
 
   f.guclu = (girdi.fare || girdi.bosluk || girdi.dugme) && f.gaz > 0 && !f.islem;
 
-  // Gaz: güçlü ışık dört kat hızlı yakar
-  if (!siliyor) f.gaz = Math.max(0, f.gaz - (f.guclu ? AYAR.gazGuclu : AYAR.gazNormal) * dt);
+  // Gaz: güçlü ışık dört kat hızlı yakar; zor modda kandil iki kat yakar (kat)
+  if (!siliyor) f.gaz = Math.max(0, f.gaz - (f.guclu ? AYAR.gazGuclu : AYAR.gazNormal) * o.Z.kat * dt);
 
-  // Fırtınada deniz serpintisi merceği tuzlar
-  f.mercek = Math.max(0, f.mercek - o.Z.tuz * (0.1 + 0.75 * o.firtina) * dt);
+  // Fırtınada deniz serpintisi merceği tuzlar; zor modda iki kat hızlı
+  f.mercek = Math.max(0, f.mercek - o.Z.kat * (0.1 + 0.75 * o.firtina) * dt);
 
   // Düdüğün hava basıncı yavaşça dolar
   f.duduk = Math.min(100, f.duduk + AYAR.dudukDolum * dt);

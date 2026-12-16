@@ -130,6 +130,9 @@ function arayuzOyunaGec() {
   dom.bant.classList.remove('gorunur');
   // hata hakkı kadar boş gemi yuvası
   dom.yuvalar.innerHTML = '<i></i>'.repeat(oyun.Z.maxKayip);
+  // üst şeritte oyun modu: Kolay ×0,75 · Orta ×1 · Zor ×2
+  dom.modRozet.textContent = `${oyun.Z.ad} ${katYazisi(oyun.Z)}`;
+  sinifAyarla(dom.modRozet, 'zor', oyun.Z.kat > 1);
   dom.cizelge.querySelectorAll('.cz-olay').forEach((e) => e.classList.remove('gecti'));
   for (const k in onbellek) delete onbellek[k];
   girdiSifirla();
@@ -609,12 +612,13 @@ function sonEkraniGoster(sabah) {
   // Nöbeti yarıda bırakan "Fener Çırağı"ndan yükseğe çıkamaz
   const rutbe = RUTBELER.find((r) => (sabah ? oran : Math.min(oran, 0.5)) >= r.oran);
 
-  dom.sonUst.textContent = sabah ? '05:00 · Şafak söktü' : `${saatYazisi(o.t)} · Nöbet yarıda kaldı`;
+  const mod = `${o.Z.ad} ${katYazisi(o.Z)}`;
+  dom.sonUst.textContent = sabah ? `05:00 · Şafak söktü · ${mod}` : `${saatYazisi(o.t)} · Nöbet yarıda kaldı · ${mod}`;
   dom.sonBaslik.textContent = sabah ? 'Sabah oldu.' : 'Fener karanlıkta kaldı.';
   dom.sonRutbe.textContent = rutbe.ad;
   dom.sonRutbeMetin.textContent = rutbe.metin;
   dom.sonOzet.textContent = sabah
-    ? `${o.Z.ad} bitti. Işığın ${s.kurtarilanGemi} gemiyi limana getirdi; ${s.kurtarilanCan} kişi sabahı karada karşıladı. Kurtarma oranı %${Math.round(oran * 100)}.`
+    ? `${o.Z.gece} (${o.Z.ad.toLocaleLowerCase('tr')} mod) bitti. Işığın ${s.kurtarilanGemi} gemiyi limana getirdi; ${s.kurtarilanCan} kişi sabahı karada karşıladı. Kurtarma oranı %${Math.round(oran * 100)}.`
     : `${o.Z.maxKayip} gemi kayalara vurdu ve liman reisi nöbeti devraldı. O ana kadar ${s.kurtarilanCan} kişiyi karaya ulaştırdın.`;
 
   const rekor = enIyiKaydet(o.mod, { can: s.kurtarilanCan, rutbe: rutbe.ad, sabah });

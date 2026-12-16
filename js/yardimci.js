@@ -57,6 +57,9 @@ function sayiYaz(x, basamak = 0) {
 
 function dereceYaz(d) { return String(d).padStart(3, '0') + '°'; }
 
+// Oyun modunun katı: 0.75 → "×0,75", 1 → "×1", 2 → "×2"
+function katYazisi(Z) { return '×' + sayiYaz(Z.kat, 2).replace(/,?0+$/, ''); }
+
 function saatYazisi(t) {
   const dakika = (21 * 60 + Math.floor((t / AYAR.saatSuresi) * 60)) % (24 * 60);
   return String(Math.floor(dakika / 60)).padStart(2, '0') + ':' + String(dakika % 60).padStart(2, '0');

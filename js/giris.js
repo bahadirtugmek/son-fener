@@ -197,15 +197,23 @@ function zorlukKur() {
     girdiKutusu.addEventListener('change', () => {
       try { localStorage.setItem('sonFener.zorluk', anahtar); } catch (e) { /* gizli sekme */ }
     });
+    // kart: mod adı ve katı (Zor ×2), gecenin adı, açıklama, sayılar
     const ad = document.createElement('strong');
     ad.textContent = Z.ad;
+    const kat = document.createElement('span');
+    kat.className = Z.kat > 1 ? 'zorluk-kat zor' : 'zorluk-kat';
+    kat.textContent = katYazisi(Z);
+    ad.append(kat);
+    const geceAdi = document.createElement('span');
+    geceAdi.className = 'zorluk-gece';
+    geceAdi.textContent = Z.gece;
     const aciklama = document.createElement('span');
     aciklama.className = 'zorluk-metin';
     aciklama.textContent = Z.aciklama;
     const sayilar = document.createElement('span');
     sayilar.className = 'zorluk-sayi';
-    sayilar.textContent = `Hata hakkı ${Z.maxKayip} · Teneke ${Z.teneke} · Gemi ×${sayiYaz(Z.gemi, 2).replace(/,?0+$/, '')}`;
-    etiket.append(girdiKutusu, ad, aciklama, sayilar);
+    sayilar.textContent = `Hata hakkı ${Z.maxKayip} · Teneke ${Z.teneke} · Gemi, tuz, gaz ${katYazisi(Z)}`;
+    etiket.append(girdiKutusu, ad, geceAdi, aciklama, sayilar);
     kap.append(etiket);
   }
 }
@@ -216,7 +224,7 @@ function enIyiGoster() {
   const satirlar = [];
   for (const [anahtar, Z] of Object.entries(ZORLUK)) {
     const k = enIyiOku(anahtar);
-    if (k) satirlar.push(`${Z.ad}: ${k.can} kişi · ${k.rutbe}`);
+    if (k) satirlar.push(`${Z.ad} (${Z.gece}): ${k.can} kişi · ${k.rutbe}`);
   }
   if (!satirlar.length) return;
   const baslik = document.createElement('span');

@@ -104,13 +104,13 @@ function oyunGuncelle(dt) {
   ortamGuncelle(dt);
   Ses.ruzgar(o.firtina);
 
-  // Yeni gemiler: fırtına sertleştikçe daha sık ve daha çok
+  // Yeni gemiler: fırtına sertleştikçe daha sık ve daha çok; zor modda (kat 2) iki kat
   o.sonrakiGemi -= dt;
   if (o.sonrakiGemi <= 0 && o.p < 0.93) {
     const denizde = o.gemiler.filter((g) => g.durum === 'kayip' || g.durum === 'yonlu').length;
-    const tavan = Math.round((1.8 + 2.2 * o.firtina) * o.Z.gemi);
+    const tavan = Math.round((1.8 + 2.2 * o.firtina) * o.Z.kat);
     if (denizde < tavan) gemiDogur();
-    o.sonrakiGemi = ((8.5 - 4.5 * o.firtina) / o.Z.gemi) * rastgeleAralik(0.8, 1.2);
+    o.sonrakiGemi = ((8.5 - 4.5 * o.firtina) / o.Z.kat) * rastgeleAralik(0.8, 1.2);
   }
 
   for (const g of o.gemiler) gemiGuncelle(g, dt);
