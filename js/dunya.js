@@ -16,8 +16,8 @@ const ortam = { t: 0, dalgalar: [], sis: [], yagmur: [] };
 // Kıyı çizgisi: verilen x için kıyının y'si. Fenerin durduğu yerde denize doğru bir burun var.
 function kiyiY(x) {
   const W = width, H = height;
-  // Dikey ya da alçak ekranda (telefon) kıyı yukarıda: alttaki kontroller karanın üstüne düşsün
-  const oran = H > W || H < 520 ? 0.72 : 0.86;
+  // Dikey, dar ya da alçak ekranda (telefon düzeni) kıyı yukarıda: alttaki kontroller karanın üstüne düşsün
+  const oran = H > W || H < 520 || W <= 720 ? 0.72 : 0.86;
   let y = H * oran
     + Math.sin(x * 0.011 + 1.3) * H * 0.012
     + Math.sin(x * 0.031 + 0.4) * H * 0.006;

@@ -29,6 +29,7 @@ function arayuzKur() {
   panelDugmesi(dom.doldurDugme, gazDoldur);
   panelDugmesi(dom.silDugme, mercegiSil);
   panelDugmesi(dom.dudukDugme, sisDuduguCal);
+  dom.panoDugme.addEventListener('click', panoyuAcKapat);
 
   konsolKur();
   girdiKur();
@@ -125,6 +126,7 @@ function arayuzOyunaGec() {
   dom.telsizListe.textContent = '';
   dom.panoListe.textContent = '';
   dom.pkKerteriz.textContent = '';
+  for (const ad of ORTEN_PANELLER) dom[ad].classList.remove('ortu');
   dom.bant.classList.remove('gorunur');
   // hata hakkı kadar boş gemi yuvası
   dom.yuvalar.innerHTML = '<i></i>'.repeat(oyun.Z.maxKayip);
@@ -346,6 +348,8 @@ function arayuzGuncelle(dt) {
     o.panoT = 0.25;
     panoGuncelle();
     kerterizCiz();
+    telsiziYaslandir();
+    panelleriSaydamla();
   }
 
   bantGuncelle(dt);
@@ -396,7 +400,17 @@ function kerterizCiz() {
 
 /* ---------- Seyir panosu: telsizden ya da ışıktan bilinen gemiler ---------- */
 
-const PANO_SIRA = { kotu: 0, bilgi: 1, sis: 2, yolda: 3, iyi: 4 };
+// sıra: önce tehlikedekiler, sonra bilgi gelenler, sistekiler, yoldakiler; limana giren ve batan en sonda
+const PANO_SIRA = { kotu: 0, bilgi: 1, sis: 2, yolda: 3, bitti: 4 };
+let panoKapali = false;   // oyuncu "gizle" derse pano yalnızca başlığını gösterir
+
+function panoyuAcKapat() {
+  panoKapali = !panoKapali;
+  sinifAyarla(dom.pano, 'kapali', panoKapali);
+  dom.panoDugme.textContent = panoKapali ? 'göster' : 'gizle';
+  dom.panoDugme.setAttribute('aria-expanded', String(!panoKapali));
+  dom.panoDugme.blur();
+}
 
 function panoGuncelle() {
   const o = oyun, satirlar = [];
@@ -404,55 +418,59 @@ function panoGuncelle() {
     // ışık değmeye başlayan gemi de panoya düşer: bekçi onu artık görüyor
     const seciliyor = g.durum === 'kayip' && g.gorme > 0.05;
     if (g.kendi || !(g.bilinen || seciliyor)) continue;
-    let yazi, sinif, yon;
-    if (g.durum === 'batti') { yazi = 'battı'; sinif = 'kotu'; }
-    else if (g.durum === 'kurtuldu') { yazi = 'limanda'; sinif = 'iyi'; }
+    let yazi, sinif, sira, yon;
+    if (g.durum === 'batti') { yazi = 'battı'; sinif = 'kotu'; sira = 'bitti'; }
+    else if (g.durum === 'kurtuldu') { yazi = 'limanda'; sinif = 'iyi'; sira = 'bitti'; }
     else if (g.durum === 'yonlu') { yazi = g.sasirdi ? 'ağzı görmüyor' : 'limana dönüyor'; sinif = g.sasirdi ? 'kotu yanip' : 'yolda'; }
-    else if (g.tehlike) { yazi = 'kayalara yakın'; sinif = 'kotu yanip'; }
-    else if (seciliyor) { yazi = `ışığı seçiyor %${Math.round(g.gorme * 100)}`; sinif = 'bilgi'; }
+    else if (g.tehlike) { yazi = 'kayaya yakın'; sinif = 'kotu yanip'; }
+    else if (seciliyor) { yazi = `görüyor %${Math.round(g.gorme * 100)}`; sinif = 'bilgi'; }
     else if (g.cevap > 0 || g.yavas > 0) { yazi = 'düdüğü duydu'; sinif = 'bilgi'; }
     else { yazi = 'siste kayıp'; sinif = 'sis'; }
     // sisteki geminin yeri ancak son telsizinden ya da kornasından bilinir
     if (g.durum === 'yonlu' || seciliyor || g.tehlike) yon = yonBilgisi(g.x, g.y);
     else yon = g.sonYon;
-    satirlar.push({ ad: g.isim, kisi: `${g.ekip} kişi`, yazi, sinif, yon, boy: g.T.boy, renk: g.T.govde });
+    satirlar.push({ ad: g.isim, kisi: g.ekip, yazi, sinif, sira: sira || sinif.split(' ')[0], yon, boy: g.T.boy, renk: g.T.govde });
   }
   for (const sl of o.saller) {
     if (sl.durum === 'kayboldu') continue;
+    const goruldu = sl.durum === 'goruldu';
     satirlar.push({
-      ad: `${sl.gemi} salı`, kisi: `${sl.kisi} kişi`, sal: true, yon: yonBilgisi(sl.x, sl.y),
-      yazi: sl.durum === 'goruldu' ? 'bot yolda' : `${Math.ceil(sl.omur)} sn dayanır`,
-      sinif: sl.durum === 'goruldu' ? 'yolda' : 'kotu yanip',
+      ad: `${sl.gemi} salı`, kisi: sl.kisi, sal: true, yon: yonBilgisi(sl.x, sl.y),
+      yazi: goruldu ? 'bot yolda' : `sal · ${Math.ceil(sl.omur)} sn`,
+      sinif: goruldu ? 'yolda' : 'kotu yanip', sira: goruldu ? 'yolda' : 'kotu',
     });
   }
-  satirlar.sort((a, b) => PANO_SIRA[a.sinif.split(' ')[0]] - PANO_SIRA[b.sinif.split(' ')[0]]);
+  satirlar.sort((a, b) => PANO_SIRA[a.sira] - PANO_SIRA[b.sira]);
 
-  const denizde = satirlar.filter((r) => r.sinif !== 'iyi' && r.yazi !== 'battı').length;
-  yaz('panoSayi', denizde ? `denizde ${denizde} bilinen` : 'denizde bilinen gemi yok');
+  const denizde = satirlar.filter((r) => r.sira !== 'bitti').length;
+  yaz('panoSayi', denizde ? `denizde ${denizde} bilinen` : 'denizde bilinen yok');
+  if (panoKapali) return;
 
   const ol = dom.panoListe;
   ol.textContent = '';
-  // alçak ekranda pano kısa kalır: limanın ağzını kapatmasın
-  const gosterilen = satirlar.slice(0, innerHeight < 800 ? 3 : 5);
+  // pano kısa kalır: en önemli dört (alçak ekranda üç) kayıt
+  const gosterilen = satirlar.slice(0, innerHeight < 800 ? 3 : 4);
   for (const r of gosterilen) {
     const li = document.createElement('li');
     li.className = r.sinif;
     const ikon = document.createElement('span');
     ikon.className = r.sal ? 'gi sal' : 'gi';
-    if (!r.sal) { ikon.style.width = Math.round(r.boy * 2.6) + 'px'; ikon.style.background = r.renk; }
+    if (!r.sal) { ikon.style.width = Math.round(r.boy * 1.3) + 'px'; ikon.style.background = r.renk; }
     const ad = document.createElement('span');
     ad.className = 'p-ad';
     ad.textContent = r.ad;
     const kisi = document.createElement('span');
     kisi.className = 'p-kisi';
     kisi.textContent = r.kisi;
+    ad.append(kisi);
     const durumYazi = document.createElement('span');
     durumYazi.className = 'p-durum';
     durumYazi.textContent = r.yazi;
     const yon = document.createElement('span');
     yon.className = 'p-yon';
-    yon.textContent = r.yon ? `${dereceYaz(r.yon.derece)} · ${r.yon.mil} mil` : '';
-    li.append(ikon, ad, kisi, durumYazi, yon);
+    yon.textContent = r.yon ? `${dereceYaz(r.yon.derece)} ${r.yon.mil}` : '';
+    li.title = `${r.ad}: ${r.kisi} kişi, ${r.yazi}` + (r.yon ? `, fenerden ${dereceYaz(r.yon.derece)} yönünde ${r.yon.mil} mil` : '');
+    li.append(ikon, ad, durumYazi, yon);
     ol.append(li);
   }
   if (satirlar.length > gosterilen.length) {
@@ -460,6 +478,34 @@ function panoGuncelle() {
     li.className = 'fazla';
     li.textContent = `+${satirlar.length - gosterilen.length} kayıt daha`;
     ol.append(li);
+  }
+}
+
+/* ---------- Telsiz mesajları eskir: ilk mesaj 30, ikincisi 15 saniye görünür ---------- */
+
+function telsiziYaslandir() {
+  const o = oyun;
+  [...dom.telsizListe.children].forEach((li, i) => {
+    sinifAyarla(li, 'eski', o.t - Number(li.dataset.t) > (i === 0 ? 30 : 15));
+  });
+}
+
+/* ---------- Altında gemi ya da sal kalan panel saydamlaşır ---------- */
+
+const ORTEN_PANELLER = ['panel', 'telsizKaydi', 'pano'];
+
+function panelleriSaydamla() {
+  const o = oyun, pay = 1.5 * u, noktalar = [];
+  for (const g of o.gemiler) {
+    if (!g.kendi && (g.durum === 'kayip' || g.durum === 'yonlu') && g.y > -pay) noktalar.push(g);
+  }
+  for (const s of o.saller) if (s.durum !== 'kayboldu') noktalar.push(s);
+  for (const ad of ORTEN_PANELLER) {
+    const e = dom[ad];
+    const r = e.getBoundingClientRect();
+    const ortu = r.width > 0 && noktalar.some((n) =>
+      n.x > r.left - pay && n.x < r.right + pay && n.y > r.top - pay && n.y < r.bottom + pay);
+    sinifAyarla(e, 'ortu', ortu);
   }
 }
 
@@ -495,7 +541,7 @@ function bantGuncelle(dt) {
 function telsiz(kim, metin, ayar = {}) {
   const o = oyun;
   if (!o || durum !== 'oyun') return;
-  const kayit = { saat: saatYazisi(o.t), kim, metin, kotu: !!ayar.kotu, onemli: !!ayar.onemli, yon: ayar.yon || null };
+  const kayit = { t: o.t, saat: saatYazisi(o.t), kim, metin, kotu: !!ayar.kotu, onemli: !!ayar.onemli, yon: ayar.yon || null };
   o.telsizKaydi.unshift(kayit);
   if (o.telsizKaydi.length > 30) o.telsizKaydi.pop();
   if (kayit.yon) o.kerterizler.push({ derece: kayit.yon.derece, t: 0, kotu: kayit.kotu });
@@ -510,6 +556,7 @@ function telsizCiz() {
   oyun.telsizKaydi.slice(0, 3).forEach((k, i) => {
     const li = document.createElement('li');
     if (i === 0) li.className = 'yeni';
+    li.dataset.t = k.t;
     if (k.kotu) li.classList.add('kotu');
     if (k.onemli) li.classList.add('onemli');
     const ust = document.createElement('p');
