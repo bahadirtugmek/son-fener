@@ -1,6 +1,6 @@
 # Son Fener
 
-Link: [BURAYI SİZ YAZIN: https://kullanici-adiniz.github.io/son-fener/]
+Link: https://bahadirtugmek.github.io/son-fener/
 Hazırlayan: [BURAYI SİZ YAZIN]
 
 ## Fikir
