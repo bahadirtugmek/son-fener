@@ -263,7 +263,10 @@ function parcalarCiz() {
 
 /* ---------- Karanlık, sis ve ışık ---------- */
 
-// Gece: ekranı karartan katman. Işık huzmesi ve lambalar bu karanlıkta delik açar.
+// Karanlığın rengi ayarlar.js'ten: '#0b1936' → '11, 25, 54'
+const KARANLIK_RGB = [1, 3, 5].map((i) => parseInt(RENK.karanlik.slice(i, i + 2), 16)).join(', ');
+
+// Gece: ekranı karartan koyu lacivert katman. Işık huzmesi ve lambalar bu karanlıkta delik açar.
 function karanlikCiz() {
   const o = oyun, c = karanlikCtx, s = KARANLIK_OLCEK;
   const safak = safakDegeri();
@@ -274,7 +277,7 @@ function karanlikCiz() {
 
   let alfa = (o.elektrikYok ? 0.92 : 0.88) * (1 - 0.8 * safak);
   alfa *= 1 - (azHareket ? 0.3 : 0.75) * o.simsek;
-  c.fillStyle = `rgba(3, 8, 20, ${alfa})`;
+  c.fillStyle = `rgba(${KARANLIK_RGB}, ${alfa})`;
   c.fillRect(0, 0, width, height);
 
   // delikler

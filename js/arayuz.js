@@ -30,6 +30,7 @@ function arayuzKur() {
   panelDugmesi(dom.silDugme, mercegiSil);
   panelDugmesi(dom.dudukDugme, sisDuduguCal);
   dom.panoDugme.addEventListener('click', panoyuAcKapat);
+  dom.hikayeGec.addEventListener('click', () => { hikayeyiKapat(); dom.hikayeGec.blur(); });
 
   konsolKur();
   girdiKur();
@@ -135,6 +136,7 @@ function arayuzOyunaGec() {
   sinifAyarla(dom.modRozet, 'zor', oyun.Z.kat > 1);
   dom.cizelge.querySelectorAll('.cz-olay').forEach((e) => e.classList.remove('gecti'));
   for (const k in onbellek) delete onbellek[k];
+  hikayeBaslat();
   girdiSifirla();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -355,7 +357,60 @@ function arayuzGuncelle(dt) {
     panelleriSaydamla();
   }
 
+  hikayeGuncelle(dt);
   bantGuncelle(dt);
+}
+
+/* ---------- Gecenin hikâyesi: sağ üstte, sesli kitap gibi cümle cümle ---------- */
+
+let hikayeZamanlayici = null;
+
+function hikayeBaslat() {
+  const o = oyun;
+  clearTimeout(hikayeZamanlayici);
+  o.hikayeSatirlari = [...HIKAYE.satirlar, HIKAYE.son[o.mod]];
+  o.hikayeT = 0;
+  o.hikayeNo = -1;
+  dom.hikayeBolum.textContent = HIKAYE.bolum;
+  dom.hikayeKarti.classList.remove('bitti');
+  dom.hikayeKarti.hidden = false;
+  hikayeGuncelle(0);
+}
+
+function hikayeGuncelle(dt) {
+  const o = oyun;
+  if (!(o.hikayeT >= 0)) return;            // hikâye bitti ya da geçildi
+  o.hikayeT += dt;
+  const satirlar = o.hikayeSatirlari;
+  const toplam = satirlar.length * HIKAYE.satirSuresi;
+  if (o.hikayeT >= toplam + 0.6) { hikayeyiKapat(); return; }
+
+  const no = Math.min(satirlar.length - 1, Math.floor(o.hikayeT / HIKAYE.satirSuresi));
+  if (no !== o.hikayeNo) {
+    o.hikayeNo = no;
+    const p = dom.hikayeMetin;
+    p.textContent = satirlar[no];
+    p.classList.remove('yeni');
+    void p.offsetWidth;                       // animasyon her cümlede baştan oynasın
+    p.classList.add('yeni');
+    yaz('hikayeSayac', `${no + 1} / ${satirlar.length}`);
+  }
+  dom.hikayeDolum.style.width = (Math.min(1, o.hikayeT / toplam) * 100).toFixed(1) + '%';
+  yaz('hikayeSure', `${hikayeSuresi(o.hikayeT)} / ${hikayeSuresi(toplam)}`);
+}
+
+// 12.4 → "0:12"
+function hikayeSuresi(t) {
+  const sn = Math.floor(t);
+  return Math.floor(sn / 60) + ':' + String(sn % 60).padStart(2, '0');
+}
+
+// Kart solarak kapanır; altındaki telsiz ve pano yukarı kayar
+function hikayeyiKapat() {
+  oyun.hikayeT = -1;
+  dom.hikayeKarti.classList.add('bitti');
+  clearTimeout(hikayeZamanlayici);
+  hikayeZamanlayici = setTimeout(() => { dom.hikayeKarti.hidden = true; }, azHareket ? 0 : 400);
 }
 
 // Depodaki tenekeler küçük bidonlarla; limandan gelen yarım teneke yarı dolu çizilir
@@ -495,7 +550,7 @@ function telsiziYaslandir() {
 
 /* ---------- Altında gemi ya da sal kalan panel saydamlaşır ---------- */
 
-const ORTEN_PANELLER = ['panel', 'telsizKaydi', 'pano'];
+const ORTEN_PANELLER = ['panel', 'hikayeKarti', 'telsizKaydi', 'pano'];
 
 function panelleriSaydamla() {
   const o = oyun, pay = 1.5 * u, noktalar = [];

@@ -70,6 +70,7 @@ const RENK = {
   turuncu: '#ff8a3d',
   kaya: '#26313f',
   kara: '#121b25',
+  karanlik: '#0b1936',     // gecenin karanlık katmanı: simsiyah değil, koyu lacivert
 };
 
 // boy/en/hiz "u" biriminde; gorme: ışıkta kalması gereken saniye; donus: radyan/sn
@@ -145,6 +146,24 @@ const TELSIZ = {
   kurtuldu: ['“Limandayız. Çay bizden!”', '“Herkes sağ salim karada.”', '“Fenere teneke bıraktık, bekçi.”'],
   batti: ['“Kayalara vurduk! Sala biniyoruz!”', '“Su alıyoruz! Herkes sala!”', '“Göremedik… kayalık! Salı indirin!”'],
   duduk: ['“Düdüğü duyduk! Makineleri durdurduk.”', '“Sizi duyuyoruz fener, fenerimizi yaktık!”'],
+};
+
+// Oyun başlayınca sağ üstte çıkan kısa hikâye. Sesli kitap gibi cümle cümle ilerler;
+// oyun duraklayınca o da durur. Son cümle seçilen moda göre değişir.
+const HIKAYE = {
+  bolum: 'Bölüm 1 · Dişli kırıldı',
+  satirSuresi: 4.5,          // her cümle kaç saniye ekranda kalır
+  satirlar: [
+    'Aralık gecesi, Şile. Poyraz dokuz bofora çıktı, sis kıyıya çöktü.',
+    'Fenerin ışığını döndüren dişli az önce kırıldı. Usta ancak sabah gelebilir.',
+    'Denizde balıkçı tekneleri, bir yolcu motoru ve ağır yüklü gemiler limanı arıyor.',
+    'Işığı sabaha kadar sen çevireceksin, bekçi. Kandili doldur, merceği sil, düdüğü unutma.',
+  ],
+  son: {
+    sakin: 'Bu gece deniz biraz merhametli. Yine de 05:00\'e kadar kimse karanlıkta kalmasın.',
+    firtina: 'Fırtına 03:00 civarında en sert hâline varacak. Şafak 05:00\'te; o saate kadar dayan.',
+    kor: 'Bu gece sis kör, gemiler iki kat sık. Şafağa kadar onların tek umudu senin ışığın.',
+  },
 };
 
 // Gecenin olayları. saat: 21:00'den sonra geçen saat (1.5 = 22:30)
