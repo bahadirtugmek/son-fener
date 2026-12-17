@@ -366,6 +366,23 @@
 
   <!-- Sağ sütun: telsiz ve seyir panosu -->
   <aside id="sagSutun" class="sag-sutun" hidden>
+    <!-- Gecenin hikâyesi: oyun başlayınca sesli kitap gibi cümle cümle ilerler, bitince kapanır -->
+    <section id="hikayeKarti" class="hikaye-karti" aria-label="Gecenin hikâyesi" hidden>
+      <div class="hk-bas">
+        <span class="hk-dalga" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="hk-baslik">
+          <span class="etiket">Gecenin hikâyesi</span>
+          <b id="hikayeBolum">Bölüm 1</b>
+        </div>
+        <button id="hikayeGec" class="pano-dugme" type="button">geç</button>
+      </div>
+      <p id="hikayeMetin" class="hk-metin" aria-live="polite"></p>
+      <div class="hk-alt">
+        <span id="hikayeSayac">1 / 5</span>
+        <div class="hk-cubuk"><div id="hikayeDolum"></div></div>
+        <span id="hikayeSure">0:00 / 0:22</span>
+      </div>
+    </section>
     <section id="telsizKaydi" class="telsiz-kaydi" aria-label="Telsiz kaydı">
       <div class="telsiz-bas">
         <span class="led" id="telsizLed"></span>

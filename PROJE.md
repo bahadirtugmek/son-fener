@@ -67,7 +67,7 @@ Bütün görseller kodla çiziliyor; hazır fotoğraf, logo ya da gerçek kişi 
 - [x] 2. p5.js ile sahne: deniz, kıyı, köy, liman, kayalar, fener kulesi; karanlık katmanı ve fareyi izleyen ışık huzmesi (imza etkileşimi).
 - [x] 3. Gemiler ve fener sistemleri: beş gemi türü, gaz, mercek, el çarkı, sis düdüğü, can salı ve kurtarma botu. (En küçük çalışan sürüm burada hazır.)
 - [x] 4. Gece akışı: fırtına eğrisi, rüzgâr yönü, sis bankası, elektrik kesintisi, saatli olaylar, ipuçları, telsiz ve pusula, sesler.
-- [x] 5. Giriş sitesi (gemi kataloğu, gece grafiği, zorluk seçimi, GSAP animasyonları), telefon kontrolleri, hareketi azaltma ayarı, test botuyla denge ayarları. Ardından oyun arayüzü bir fener konsoluna çevrildi: ibreli kadranlar, küçük pusula, gece çizelgesi, seyir panosu ve harita etiketleri. En son kolay, orta ve zor oyun modları eklendi; zor, ortanın iki katı.
+- [x] 5. Giriş sitesi (gemi kataloğu, gece grafiği, zorluk seçimi, GSAP animasyonları), telefon kontrolleri, hareketi azaltma ayarı, test botuyla denge ayarları. Ardından oyun arayüzü bir fener konsoluna çevrildi: ibreli kadranlar, küçük pusula, gece çizelgesi, seyir panosu ve harita etiketleri. Sonra kolay, orta ve zor oyun modları eklendi (zor, ortanın iki katı); oyun başına sağ üstte kısa bir hikâye kartı kondu ve gecenin karanlığı simsiyah yerine koyu lacivert yapıldı.
 
 ## Sonra (şimdilik yapılmayacaklar)
 - Gemiye özel görevler: yaralı denizci taşıyan tekne, önce o kurtarılmalı

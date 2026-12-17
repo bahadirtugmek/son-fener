@@ -628,7 +628,8 @@ kbd {
 
 /* Altında bir gemi ya da sal kalan panel saydamlaşır: harita görünsün (arayuz.js · panelleriSaydamla) */
 .konsol, .telsiz-kaydi, .pano { transition: opacity 0.3s ease; }
-.konsol.ortu, .telsiz-kaydi.ortu, .pano.ortu { opacity: 0.22; }
+.konsol.ortu, .telsiz-kaydi.ortu, .pano.ortu, .hikaye-karti.ortu { opacity: 0.22; }
+.hikaye-karti.bitti { opacity: 0; }
 .konsol.ortu:hover, .konsol.ortu:focus-within { opacity: 1; }
 
 /* küçük pusula: huzmenin yönü ve telsizden gelen kerterizler */
@@ -792,6 +793,30 @@ kbd {
 .p-kisi { margin-left: 5px; font-weight: 400; color: var(--sis); }
 .p-durum { font-size: 9px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sis); white-space: nowrap; }
 .p-yon { font-size: 10px; color: var(--fener); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* gecenin hikâyesi: sesli kitap oynatıcısı gibi; dalga, cümle, ilerleme çubuğu, süre */
+.hikaye-karti {
+  padding: 9px 11px 10px;
+  background: linear-gradient(rgba(13, 39, 66, 0.92), rgba(7, 15, 31, 0.94));
+  border: 1px solid rgba(255, 211, 122, 0.28);
+  border-left: 3px solid var(--fener);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.4s ease;
+}
+.hk-bas { display: flex; align-items: center; gap: 9px; }
+.hk-dalga { flex: none; display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+.hk-dalga i { width: 3px; height: 100%; background: var(--fener); transform-origin: bottom; animation: hk-dalga 0.9s ease-in-out infinite; }
+.hk-dalga i:nth-child(2) { animation-delay: -0.3s; }
+.hk-dalga i:nth-child(3) { animation-delay: -0.6s; }
+@keyframes hk-dalga { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+.hk-baslik { display: grid; gap: 2px; min-width: 0; }
+.hk-baslik b { font: 600 13px/1.2 var(--baslik); color: #fff7e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hk-bas .pano-dugme { margin-left: auto; }
+.hk-metin { margin: 8px 0 9px; min-height: 2.9em; font: italic 400 14px/1.45 var(--baslik); color: var(--kopuk); }
+.hk-metin.yeni { animation: belir 0.45s ease; }
+.hk-alt { display: flex; align-items: center; gap: 8px; font-size: 9.5px; color: var(--sis); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hk-cubuk { flex: 1; height: 3px; background: rgba(232, 238, 242, 0.15); border-radius: 2px; overflow: hidden; }
+.hk-cubuk div { width: 0; height: 100%; background: var(--fener); }
 .pano li.kotu { border-left-color: var(--pas); }
 .pano li.kotu .p-durum { color: var(--pas); }
 .pano li.yanip .p-durum { animation: yanip-son 0.8s steps(2) infinite; }
@@ -975,6 +1000,10 @@ kbd {
   .telsiz-kaydi ol { margin: 0; }
   .telsiz-kaydi li:nth-child(n+2) { display: none; }
   .t-metin { font-size: 12px; }
+
+  /* hikâye kartı telefonda da sağ üstte: üst şeridin hemen altında */
+  .hikaye-karti { position: fixed; top: 98px; right: 8px; width: min(330px, calc(100vw - 16px)); padding: 7px 10px 8px; }
+  .hk-metin { margin: 6px 0 7px; font-size: 13px; }
 }
 
 /* Yatay telefon: üst şerit tek satır, konsol solda, telsiz sağ üstte, güçlü ışık sağ altta */
@@ -986,6 +1015,7 @@ kbd {
   .konsol-ust { display: none; }
   body:has(#gucluDugme:not([hidden])) .kadranlar { margin-right: 0; }
   .sag-sutun { top: 64px; bottom: auto; left: auto; right: 8px; width: 270px; }
+  .hikaye-karti { position: static; width: auto; }
   .guclu-dugme { right: 12px; bottom: 12px; width: 80px; height: 80px; border-radius: 50%; }
   .bant { top: 64px; left: calc(50% - 150px); max-width: min(400px, calc(100vw - 320px)); }
 }

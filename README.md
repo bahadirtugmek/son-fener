@@ -19,6 +19,7 @@ Nasıl çalışıyor: Ekranın üstünde yarı saydam bir "karanlık" katmanı v
 - **Can salı ve kurtarma botu:** Batan geminin hayatta kalanları sala biner; sala ışık tutulursa limandan bot çıkar.
 - **Telsiz ve pusula:** Gemiler yerini kerterizle bildirir, fenerin pusula halkasında o yön işaretlenir.
 - **Sekiz gece olayı:** yolcu motoru Kerpe, köyde elektrik kesintisi (mendirek lambaları söner), sis bankası (içini yalnızca güçlü ışık deler), rüzgârın poyrazdan karayele dönmesi, makinesi arızalı tanker ve fırtınanın dinmesi.
+- **Gecenin hikâyesi:** oyun başlayınca sağ üstte sesli kitap oynatıcısına benzeyen bir kart açılır; kısa hikâye cümle cümle ilerler, son cümle seçilen moda göre değişir, bitince kendiliğinden kapanır.
 - **Üç oyun modu:** Kolay (sakin gece, ×0,75), Orta (fırtına gecesi, ×1) ve Zor (kör sis, ×2). Zorda gemilerin gelme sıklığı, merceğin tuzlanması ve kandilin gaz tüketimi ortanın iki katı. **Puan** kurtarılan insan sayısı; sonunda unvan ve fener defteri.
 - **Fener konsolu (oyun arayüzü):**
   - Üst şerit: saat, gecenin olaylarını önceden gösteren çizelge, batan gemi yuvaları (her biri bir hata hakkı), rüzgâr gülü ve bofor ölçeği, görüş ve sis durumu.
