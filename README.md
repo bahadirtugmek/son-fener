@@ -1,12 +1,12 @@
 # Son Fener
 
 Link: https://bahadirtugmek.github.io/son-fener/
-Hazırlayan: [BURAYI SİZ YAZIN]
+Hazırlayan: Bahadır Tüğmek (24YOBI1018)
 
 ## Fikir
 Fırtınalı bir aralık gecesinde Şile Feneri'nin bekçisisin; fırtına feneri döndüren dişliyi kırmış, ışığı sabaha kadar sen çeviriyorsun. Sisin içinde kaybolan gemileri ışığınla bulup kayalara vurmadan limana getirmen gerekiyor. Ama ışık bedava değil: kandil gaz yakıyor, mercek tuz tutuyor, kolların yoruluyor; gece boyunca elektrik kesiliyor, sis bankası geliyor, rüzgâr dönüyor. Site önce kaydırmalı bir giriş sayfasıyla hikâyeyi, feneri, gemileri ve geceyi anlatıyor, sonra nöbet başlıyor. Onu farklı yapan şey, ekranın neredeyse tamamen karanlık olması ve oyuncunun her şeyi yalnızca kendi ışığıyla görebilmesi.
 
-[BURAYI SİZ YAZIN: Bu fikir nereden çıktı? Şile'yle, fenerle ya da kendinizle ilgili tek bir cümle.]
+Hocanın listesindeki hazır projelerden birini değil, "bunu ben buldum" diyebileceğim bir fikri yapmak istedim; karanlık bir denizde tek bir ışığı elle çevirmek, hem oyunun tek kontrolü hem de hikâyesi olabilecek kadar sade bir fikirdi, Şile Feneri de Karadeniz kıyısında hâlâ yanan gerçek bir fener olduğu için mekân oldu.
 
 ## İmza etkileşimi
 Fareyle (telefonda parmakla) fenerin ışığını çevirmek. Işık huzmesi karanlığın içinde bir koni gibi açılıyor; değdiği yerde kayalar, dalgalar ve kaybolmuş gemi görünüyor. Işık bir gemiye yeterince uzun değince geminin etrafında sarı bir halka doluyor, gemi kornayla cevap veriyor ve limana dönüyor.
@@ -27,11 +27,11 @@ Nasıl çalışıyor: Ekranın üstünde yarı saydam bir "karanlık" katmanı v
   - Sağda telsiz ve seyir panosu: denizde bilinen gemiler ne yapıyor, kaç kişiler, fenere göre hangi yönde.
   - Haritada yolu bulan gemilerin yanında küçük bir künye ve limana giden kesik çizgi; ışıktaki salın yanında kaç kişi taşıdığı ve kaç saniye dayanacağı.
   - Kadranlar ve pusula SVG olarak `js/arayuz.js` içinde kodla üretiliyor.
-- Bütün sayılar `js/ayarlar.js` dosyasında; dengeyi oradan değiştirebilirim. Dengeyi, geceyi hızlandırılmış oynayan bir test botuyla ölçtüm. Fırtına gecesinde gaza ve merceğe hiç bakmayan bot üç gecenin ikisinde sabahı göremedi; güçlü ışığı hiç kullanmayan bot her gece 1–3 gemi kaybetti; bütün sistemleri kullanan bot gemi kaybetmedi. Zor modda (her şey iki kat) aynı bot dört gecenin ikisinde sabahı gördü; üç hata hakkıyla neredeyse hiç göremediği için zorda da dört hata hakkı bıraktım. (Bot sisin içindeki gemilerin yerini biliyor; insan oyuncu bilmediği için oyun ondan daha zor.)
+- Bütün sayılar `js/ayarlar.js` dosyasında; dengeyi oradan değiştirebilirim. Dengeyi, geceyi hızlandırılmış oynayan bir test botuyla ölçtüm. Fırtına gecesinde gaza ve merceğe hiç bakmayan bot üç gecenin ikisinde sabahı göremedi; güçlü ışığı hiç kullanmayan bot her gece 1–3 gemi kaybetti; bütün sistemleri kullanan bot gemi kaybetmedi. Zor modda (her şey iki kat) aynı bot on bir gecenin beşinde sabahı gördü; üç hata hakkıyla neredeyse hiç göremediği için zorda da dört hata hakkı bıraktım. (Bot sisin içindeki gemilerin yerini biliyor; insan oyuncu bilmediği için oyun ondan daha zor.)
 
 ## Görsel dil
-- **Tarz:** Kuşbakışı, düz renkli, sade bir gece haritası. Karanlık esas; ışık yalnızca fenerden, pencerelerden ve gemilerin fenerlerinden geliyor. Giriş sitesinde aynı harita arkada canlı olarak dönüyor; sayfa aşağı kaydıkça fırtına sertleşiyor. Neden bu tarz: [BURAYI SİZ YAZIN]
-- **Renkler:** gece laciverti `#070f1f`, deniz `#0d2742`, fener sarısı `#ffd37a`, köpük beyazı `#e8eef2`, pas kırmızısı `#e0603a`
+- **Tarz:** Kuşbakışı, düz renkli, sade bir gece haritası. Karanlık esas; ışık yalnızca fenerden, pencerelerden ve gemilerin fenerlerinden geliyor. Giriş sitesinde aynı harita arkada canlı olarak dönüyor; sayfa aşağı kaydıkça fırtına sertleşiyor. Neden bu tarz: Oyunun asıl işi karanlıkta ışıkla aramak olduğu için karanlığı esas aldım; kuşbakışı harita ışığın nereye düştüğünü, gemilerin ve kayaların nerede olduğunu tek bakışta gösteriyor. Düz renkler sayesinde ışık sahnedeki en parlak şey oluyor ve göz hep ona gidiyor.
+- **Renkler:** gece laciverti `#070f1f`, gecenin karanlık katmanı `#0b1936` (simsiyah değil, koyu lacivert), deniz `#0d2742`, fener sarısı `#ffd37a`, köpük beyazı `#e8eef2`, pas kırmızısı `#e0603a`
 - **Yazı tipleri:** Başlıklar için Fraunces, arayüz için IBM Plex Mono (ikisi de Google Fonts'tan, açık lisanslı ve Türkçe harfleri var)
 - **Görsellerimi nasıl ürettim:** Sitedeki bütün görseller kodla çizildi; hazır fotoğraf, logo ya da gerçek kişi yok. Harita (deniz, kayalar, gemiler, sallar, bot, köy, liman, fener kulesi, sis, yağmur) p5.js ile her karede çiziliyor. Gemiler bölümündeki portreler oyundaki gemi çizim fonksiyonuyla (`gemiSekliCiz`) aynı ölçekte çiziliyor. Gece grafiği JavaScript ile SVG olarak üretiliyor. Fener sistemlerinin simgeleri ve `resimler/fener.svg`, `resimler/favicon.svg` elle yazılmış SVG. Kodu yapay zekâ (Claude) yazdı.
 
@@ -57,11 +57,14 @@ Dosyalar (`index.html`'de bu sırayla yükleniyor):
 - `js/oyun.js`: durum makinesi (site, oyun, duraklat, bitti) ve p5.js döngüsü
 
 ## Yapay zekâ ile nasıl çalıştım
-- **Kullandığım araçlar:** Claude (Claude Code) [BURAYI SİZ YAZIN: başka araç kullandıysanız ekleyin]
-- **En çok işe yarayan üç prompt:** [BURAYI SİZ YAZIN]
-- **Ajanın yanlış yaptığı ve benim düzelttiğim bir şey:** [BURAYI SİZ YAZIN]
-- **İlk hâlden son hâle yaptığım en önemli tasarım değişikliği ve nedeni:** [BURAYI SİZ YAZIN]
-- **Yapay zekânın önerdiği ama kabul etmediğim bir şey ve nedeni:** [BURAYI SİZ YAZIN]
+- **Kullandığım araçlar:** Claude (Claude Code). Siteyi yayınlamak için GitHub ve GitHub Pages.
+- **En çok işe yarayan üç prompt:**
+  1. "Proje güzel ama siteye bir giriş olsun, biraz basit olmuş; baya bir detaya gir, kolay bir simülasyon olmasın." Bu prompttan sonra kaydırmalı giriş sitesi, dört fener sistemi, beş gemi türü ve gece olayları geldi.
+  2. "Arayüzde seyir panosu, telsiz ve sol alttaki kısım haritayı çok kapatıyor, bunları düzelt." Paneller küçüldü; telsiz mesajları eskiyince kayboluyor, pano gizlenebiliyor, altında gemi kalan panel saydamlaşıyor.
+  3. "Zor 2 kat olacak şekilde kolay, orta, zor oyun modu ekle." Gemi sıklığını, mercek tuzlanmasını ve gaz tüketimini tek bir sayıyla çarpan "kat" ayarı geldi; zor, ortanın tam iki katı oldu.
+- **Ajanın yanlış yaptığı ve benim düzelttiğim bir şey:** Ajan fener konsolunu, telsizi ve seyir panosunu fazla büyük yaptı; paneller feneri, limanın ağzını ve gelen gemileri kapatıyordu, oyunu oynarken bunu fark edip düzelttirdim. Benzer şekilde gecenin karanlığı neredeyse simsiyahtı; koyu lacivert yaptırdım. İlk zor mod da ortadan sadece biraz zordu; gerçekten iki kat olmasını istedim.
+- **İlk hâlden son hâle yaptığım en önemli tasarım değişikliği ve nedeni:** İlk sürüm tek ekranlık, basit bir oyundu ve kolay bir simülasyon gibi duruyordu. Önce hikâyeyi, feneri, gemileri ve geceyi anlatan kaydırmalı bir giriş sitesi ve derin bir simülasyon ekledim; sonra oyunun arayüzünü ibreli kadranları ve pusulası olan bir fener konsoluna çevirdim. Nedeni: oyuncu bir fenerin başında nöbet tuttuğunu hissetsin ve oyunun ne kadar sistemli çalıştığı görünsün istedim.
+- **Yapay zekânın önerdiği ama kabul etmediğim bir şey ve nedeni:** Ajan, sayfayı denemek için projeye bir yerel sunucu ayar dosyası (`.claude/launch.json`) eklemek istedi; kabul etmedim. Proje klasöründe yalnızca sitenin kendi dosyaları kalsın, sergiye giden depoda oyunla ilgisi olmayan bir dosya olmasın istedim; denemeleri yayındaki site üzerinden yaptık.
 
 ## Kaynaklar ve lisanslar
 - p5.js: LGPL-2.1 lisanslı, jsDelivr üzerinden yükleniyor
